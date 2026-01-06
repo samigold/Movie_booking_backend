@@ -2,7 +2,7 @@
 Write-Host "AGGRESSIVE Race Condition Test - 10 simultaneous requests" -ForegroundColor Red
 
 $jobs = @()
-$seatId = 2  # Use seat 2 which should be available
+$seatId = 5  # Use seat 5 which should be available
 
 # Start 10 jobs as quickly as possible
 for ($i = 1; $i -le 10; $i++) {
