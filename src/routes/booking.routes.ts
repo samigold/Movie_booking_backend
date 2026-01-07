@@ -17,5 +17,6 @@ const bookingController = new BookingController(bookingService);
 // Define routes
 router.get('/available-seats', bookingController.getAvailableSeats);
 router.post('/book/:id', bookingController.book);
+router.put('/cancel/:id', bookingController.cancelBooking);
 
 export default router;

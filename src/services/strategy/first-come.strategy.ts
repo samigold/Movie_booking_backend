@@ -12,4 +12,8 @@ export class FirstComeStrategy implements BookingStrategy {
     async getAvailableSeats(): Promise<Seat[]> {
         return this.seatRepo.getAvailableSeats();
     }
+
+    async cancel(seatId: number): Promise<boolean> {
+        return this.seatRepo.cancelSeatBooking(seatId);
+    }
 }

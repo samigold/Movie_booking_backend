@@ -29,7 +29,7 @@ export class SeatRepository {
         }
 
         this.locked = true;
-        
+
         try{
         const seat = await this.findById(id);
         if (!seat || seat.status === 'booked') return false;
@@ -39,6 +39,17 @@ export class SeatRepository {
     } finally {
         this.locked = false;
     }
+        return true;
+    }
+
+    async cancelSeatBooking(id: number): Promise<boolean> {
+        const seat = await this.findById(id);
+
+        if(!seat || seat.status === 'available') return false;
+
+        seat.status = 'available';
+        await seat.save();
+
         return true;
     }
 }
